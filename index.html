@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instant Eats — 8 recettes par jour • Essai 7 jours</title>
+    <meta name="description" content="Instant Eats : 8 recettes par jour, prêtes en 15–25 min. Essai gratuit 7 jours. 3,99€/mois. Annulation en 1 clic." />
+
+```
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary: #00ff88;
+        --primary-dark: #00cc6a;
+        --bg-dark: #0a0a0a;
+        --bg-card: #111111;
+        --bg-glass: rgba(255, 255, 255, 0.05);
+        --text-primary: #ffffff;
+        --text-secondary: #a0a0a0;
+        --text-muted: #666666;
+        --accent: #ff6b35;
+        --gradient-primary: linear-gradient(135deg, #00ff88, #00cc6a);
+        --gradient-bg: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+        --shadow-glow: 0 0 30px rgba(0, 255, 136, 0.3);
+        --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+        --promo-red: #ff3333;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--gradient-bg);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    /* Promo Banner Top */
+    .promo-banner {
+        background: linear-gradient(135deg, var(--promo-red), #ff1a1a, #cc0000);
+        padding: 15px 0;
+        text-align: center;
+        font-weight: 800;
+        font-size: 15px;
+        animation: promoPulse 2s ease-in-out infinite;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(255, 51, 51, 0.3);
+    }
+
+    .promo-banner::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        animation: promoShimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes promoPulse {
+        0%, 100% { opacity: 1; box-shadow: 0 4px 20px rgba(255, 51, 51, 0.3); }
+        50% { opacity: 0.95; box-shadow: 0 4px 30px rgba(255, 51, 51, 0.5); }
+    }
+
+    @keyframes promoShimmer {
+        0% { left: -100%; }
+        100% { left: 100%; }
+    }
+
+    /* Privacy Overlay */
+    .privacy-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+    }
+
+    .privacy-modal {
+        background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 500px;
+        margin: 20px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(20px);
+    }
+
+    .privacy-modal h3 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: var(--text-primary);
+    }
+
+    .privacy-modal p {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    .privacy-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .btn-accept {
+        background: var(--gradient-primary);
+        color: var(--bg-dark);
+        padding: 12px 30px;
+        border: none;
+        border-radius: 25px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-accept:hover {
+        transform: scale(1.05);
+    }
+
+    .btn-decline {
+        background: transparent;
+        color: var(--text-secondary);
+        padding: 12px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-decline:hover {
+        border-color: var(--text-primary);
+        color: var(--text-primary);
+    }
+
+    .site-content {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s ease;
+    }
+
+    .site-content.visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Animated Background */
+    .bg-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: radial-gradient(circle at 20% 50%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+        animation: bgMove 20s ease-in-out infinite;
+    }
+
+    @keyframes bgMove {
+        0%, 100% { transform: translateX(0px) translateY(0px); }
+        25% { transform: translateX(-20px) translateY(-10px); }
+        50% { transform: translateX(20px) translateY(20px); }
+        75% { transform: translateX(-10px) translateY(10px); }
+    }
+
+    /* Header */
+    header {
+        position: fixed;
+        top: 70px;
+        width: 100%;
+        padding: 20px 40px;
+        backdrop-filter: blur(20px);
+        background: rgba(10, 10, 10, 0.8);
+        z-index: 1000;
+        transition: all 0.3s ease;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .logo-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--gradient-primary);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 24px;
+        color: var(--bg-dark);
+        box-shadow: var(--shadow-glow);
+        animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+    }
+
+    .logo-text {
+        font-weight: 800;
+        font-size: 24px;
+    }
+
+    .nav {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .nav a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .nav a:hover {
+        color: var(--primary);
+        transform: translateY(-2px);
+    }
+
+    .btn-primary {
+        background: var(--gradient-primary);
+        color: var(--bg-dark);
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 0 40px rgba(0, 255, 136, 0.5);
+    }
+
+    /* Hero Section */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 180px 40px 80px;
+        position: relative;
+    }
+
+    .hero-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+    }
+
+    .hero-text h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(48px, 6vw, 80px);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 30px;
+        background: linear-gradient(135deg, var(--text-primary), var(--primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: textGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes textGlow {
+        0% { filter: brightness(1); }
+        100% { filter: brightness(1.2); }
+    }
+
+    .hero-text p {
+        font-size: 20px;
+        color: var(--text-secondary);
+        margin-bottom: 40px;
+        max-width: 500px;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--text-primary);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateY(-3px);
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 40px;
+    }
+
+    .stat {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--primary);
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    /* Recipe Cards */
+    .recipe-preview {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .recipe-card {
+        background: var(--bg-glass);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        animation: cardFloat 4s ease-in-out infinite;
+    }
+
+    .recipe-card:nth-child(2) { animation-delay: -1s; }
+    .recipe-card:nth-child(3) { animation-delay: -2s; }
+    .recipe-card:nth-child(4) { animation-delay: -3s; }
+
+    @keyframes cardFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .recipe-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: var(--shadow-card);
+        border-color: var(--primary);
+    }
+
+    .recipe-image {
+        width: 100%;
+        height: 140px;
+        border-radius: 15px;
+        object-fit: cover;
+        margin-bottom: 15px;
+    }
+
+    .recipe-title {
+        font-weight: 800;
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    .recipe-meta {
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    /* Comments Section */
+    .comments-section {
+        padding: 100px 40px;
+        background: rgba(0, 0, 0, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .comments-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .comments-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .comments-header h2 {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .comments-scroll {
+        height: 450px;
+        overflow: hidden;
+        position: relative;
+        border-radius: 25px;
+        background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+        backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .comments-scroll::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 40px;
+        background: linear-gradient(to bottom, rgba(10, 10, 10, 0.9), transparent);
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    .comments-scroll::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 40px;
+        background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    .comments-track {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 25px;
+        animation: scrollComments 90s linear infinite;
+        will-change: transform;
+    }
+
+    @keyframes scrollComments {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-100%); }
+    }
+
+    .comment {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+        padding: 20px;
+        border-radius: 18px;
+        border-left: 4px solid var(--primary);
+        min-height: 70px;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        position: relative;
+    }
+
+    .comment:hover {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+        transform: translateX(5px) scale(1.02);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .comment-author {
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 8px;
+        font-size: 15px;
+    }
+
+    .comment-text {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .social-note {
+        text-align: center;
+        margin-top: 30px;
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+        padding: 80px 40px;
+    }
+
+    .pricing-container {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .pricing-card {
+        background: var(--bg-glass);
+        backdrop-filter: blur(20px);
+        border-radius: 30px;
+        padding: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .pricing-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient-primary);
+    }
+
+    .price {
+        font-size: 64px;
+        font-weight: 900;
+        color: var(--primary);
+        margin: 20px 0;
+    }
+
+    /* Footer */
+    footer {
+        padding: 60px 40px 40px;
+        background: rgba(0, 0, 0, 0.5);
+        text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+        header {
+            top: 55px;
+        }
+        
+        .hero {
+            padding-top: 140px;
+        }
+        
+        .hero-content {
+            grid-template-columns: 1fr;
+            gap: 60px;
+            text-align: center;
+        }
+        
+        .nav {
+            display: none;
+        }
+        
+        .recipe-preview {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Loading Animation */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in:nth-child(1) { animation-delay: 0.1s; }
+    .fade-in:nth-child(2) { animation-delay: 0.2s; }
+    .fade-in:nth-child(3) { animation-delay: 0.3s; }
+    .fade-in:nth-child(4) { animation-delay: 0.4s; }
+</style>
+```
+
+</head>
+<body>
+    <div class="promo-banner">
+        PROMO D´ÉTÉ TERMINÉE ! Tu as raté -25% de réduction (1€ économisé tous les 3,99€)
+    </div>
+
+```
+<div class="privacy-notice">
+    <a href="/privacy">Politique de confidentialité</a>
+    <a href="/cookies">Cookies</a>
+    <a href="/terms">Conditions d'utilisation</a>
+</div>
+
+<div class="bg-animation"></div>
+
+<header>
+    <div class="header-content">
+        <div class="logo">
+            <div class="logo-icon">IE</div>
+            <div class="logo-text">Instant Eats</div>
+        </div>
+        <nav class="nav">
+            <a href="#recettes">Recettes</a>
+            <a href="#avis">Avis</a>
+            <a href="#tarifs">Tarifs</a>
+            <a href="https://instanteats.gumroad.com/l/challenge?_gl=1*1zvc91*_ga*MTEyNjU5Njk3Ny4xNzU2NjMxOTcx*_ga_6LJN6D94N6*czE3NTcyNDgyOTkkbzE4JGcxJHQxNzU3MjQ4OTQ0JGo2MCRsMCRoMA.." class="btn-primary">Essai 7 jours gratuit</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="fade-in">Arrête de scroller.<br>Commence à cuisiner.</h1>
+                <p class="fade-in">Instant Eats te donne 8 recettes claires chaque jour. Rapide. Simple. Varié. 15–25 minutes la plupart du temps.</p>
+                
+                <div class="hero-cta fade-in">
+                    <a href="https://instanteats.gumroad.com/l/challenge?_gl=1*1zvc91*_ga*MTEyNjU5Njk3Ny4xNzU2NjMxOTcx*_ga_6LJN6D94N6*czE3NTcyNDgyOTkkbzE4JGcxJHQxNzU3MjQ4OTQ0JGo2MCRsMCRoMA.." class="btn-primary">Essai 7 jours gratuit</a>
+                    <a href="#recettes" class="btn-secondary">Voir les recettes</a>
+                </div>
+                
+                <div class="hero-stats fade-in">
+                    <div class="stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">recettes/jour</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15-25</div>
+                        <div class="stat-label">minutes</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">3,99€</div>
+                        <div class="stat-label">/mois</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recipe-preview" id="recettes">
+                <div class="recipe-card fade-in">
+                    <img src="https://sora.chatgpt.com/g/gen_01k4ja44sef5ba3ec901qxb4m8" alt="Triple Burger Stack" class="recipe-image">
+                    <div class="recipe-title">Triple Burger Stack Ultime</div>
+                    <div class="recipe-meta">3 steaks • bacon croustillant • 20 min</div>
+                </div>
+                <div class="recipe-card fade-in">
+                    <img src="https://sora.chatgpt.com/g/gen_01k4j8bkh2ee7a4jtmdejnpsw7" alt="Brownies Fondant" class="recipe-image">
+                    <div class="recipe-title">Brownies Cœur Chocolat Coulant</div>
+                    <div class="recipe-meta">Caramel chaud • pépites • 25 min</div>
+                </div>
+                <div class="recipe-card fade-in">
+                    <img src="https://sora.chatgpt.com/g/gen_01k4j87qvpefdapxx7f1ps0zjr" alt="Tacos Premium" class="recipe-image">
+                    <div class="recipe-title">Tacos BBQ Chicken Premium</div>
+                    <div class="recipe-meta">Poulet mariné 24h • guac maison • 18 min</div>
+                </div>
+                <div class="recipe-card fade-in">
+                    <img src="https://sora.chatgpt.com/g/gen_01k4kx2vtte9zss9dm970fmbsp" alt="Pizza Gourmet" class="recipe-image">
+                    <div class="recipe-title">Pizza Burrata Truffe Noire</div>
+                    <div class="recipe-meta">Base artisanale • truffe • 22 min</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comments-section" id="avis">
+        <div class="comments-container">
+            <div class="comments-header">
+                <h2>Ce qu'ils en disent</h2>
+                <p>Plus de 1,500 utilisateurs satisfaits</p>
+            </div>
+            
+            <div class="comments-scroll">
+                <div class="comments-track">
+                    <div class="comment">
+                        <div class="comment-author">clara_food</div>
+                        <div class="comment-text">mes stories insta explosent avec vos recettes</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Marc D., Chef</div>
+                        <div class="comment-text">Techniques professionnelles simplifiées. Recommandé à mon équipe.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">léa€</div>
+                        <div class="comment-text">balance parfaite gourmand/healthy</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">alex_92</div>
+                        <div class="comment-text">ca déchire enfin des trucs qui marchent</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Dr. Sophie Laurent</div>
+                        <div class="comment-text">Excellent équilibre nutritionnel. J'utilise pour mes patients.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">tom&</div>
+                        <div class="comment-text">mes potes hallucinent sur mes plats maintenant</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Emma R., Nutritionniste</div>
+                        <div class="comment-text">Portions calibrées, ingrédients qualitatifs. Approche scientifique.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">julien_pro</div>
+                        <div class="comment-text">en tant que cuisinier je valide la technique</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">marine#</div>
+                        <div class="comment-text">jsuis passée de nulle à chef en 2 mois</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Paul M., Père de famille</div>
+                        <div class="comment-text">Mes 3 enfants redemandent systématiquement. Succès garanti.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">lisa_€€</div>
+                        <div class="comment-text">qualité prix imbattable vs autres apps</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">kevin)</div>
+                        <div class="comment-text">manque juste plus de desserts</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Camille T., Étudiante</div>
+                        <div class="comment-text">Mes colocataires pensent que j'ai pris des cours. Secret bien gardé.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">romain_</div>
+                        <div class="comment-text">ca change la vie après le taff</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Anaïs D., Diététicienne</div>
+                        <div class="comment-text">Portions optimisées, zéro gaspillage. Démarche durable.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">maxime_fitness</div>
+                        <div class="comment-text">vous etes des boss continuez</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Charlotte B., Maman</div>
+                        <div class="comment-text">Enfants difficiles convertis. Méthodes psychologiquement efficaces.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">antoine&</div>
+                        <div class="comment-text">parfois galère pour trouver les ingrédients</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">manon_cook</div>
+                        <div class="comment-text">addictif 6 recettes par semaine facile</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">lucas€</div>
+                        <div class="comment-text">tutos video ultra clairs</div>
+                    </div>
+
+                    <!-- Duplication pour scroll infini -->
+                    <div class="comment">
+                        <div class="comment-author">clara_food</div>
+                        <div class="comment-text">mes stories insta explosent avec vos recettes</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Marc D., Chef</div>
+                        <div class="comment-text">Techniques professionnelles simplifiées. Recommandé à mon équipe.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">léa€</div>
+                        <div class="comment-text">balance parfaite gourmand/healthy</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">alex_92</div>
+                        <div class="comment-text">ca déchire enfin des trucs qui marchent</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Dr. Sophie Laurent</div>
+                        <div class="comment-text">Excellent équilibre nutritionnel. J'utilise pour mes patients.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">tom&</div>
+                        <div class="comment-text">mes potes hallucinent sur mes plats maintenant</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Emma R., Nutritionniste</div>
+                        <div class="comment-text">Portions calibrées, ingrédients qualitatifs. Approche scientifique.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">julien_pro</div>
+                        <div class="comment-text">en tant que cuisinier je valide la technique</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">marine#</div>
+                        <div class="comment-text">jsuis passée de nulle à chef en 2 mois</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Paul M., Père de famille</div>
+                        <div class="comment-text">Mes 3 enfants redemandent systématiquement. Succès garanti.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-note">
+                Contactez Instant Eats via les réseaux pour ajouter votre commentaire
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section" id="tarifs">
+        <div class="pricing-container">
+            <div class="pricing-card fade-in">
+                <h3>Tarif simple. Tout compris.</h3>
+                <div class="price">3,99€<span style="font-size: 24px; color: var(--text-muted);">/mois</span></div>
+                <p style="color: var(--text-secondary); margin-bottom: 40px;">
+                    ✨ Essai gratuit 7 jours<br>
+                    🍽️ 8 nouvelles recettes chaque jour<br>
+                    📱 Accès mobile et desktop<br>
+                    ❌ Annulation en 1 clic
+                </p>
+                <a href="https://instanteats.gumroad.com/l/challenge?_gl=1*1zvc91*_ga*MTEyNjU5Njk3Ny4xNzU2NjMxOTcx*_ga_6LJN6D94N6*czE3NTcyNDgyOTkkbzE4JGcxJHQxNzU3MjQ4OTQ0JGo2MCRsMCRoMA.." class="btn-primary" style="font-size: 18px; padding: 15px 40px;">Commencer l'essai gratuit</a>
+                <p style="font-size: 14px; color: var(--text-muted); margin-top: 20px;">
+                    Aucun engagement • Facturation mensuelle • Support 7j/7
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div style="max-width: 1400px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <div class="logo">
+                <div class="logo-icon">IE</div>
+                <div class="logo-text">Instant Eats</div>
+            </div>
+            <div style="display: flex; gap: 30px;">
+                <a href="mailto:instant.eats@gmx.com" style="color: var(--text-muted);">Contacter le support</a>
+                <a 
+                  
+            </div>
+        </div>
+        <div style="color: var(--text-muted); font-size: 14px;">
+            © 2025 Instant Eats. Tous droits réservés.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Intersection Observer pour les animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observer tous les éléments fade-in
+    document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Header scroll effect
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 100) {
+            header.style.background = 'rgba(10, 10, 10, 0.95)';
+            header.style.padding = '15px 40px';
+            header.style.top = '70px';
+        } else {
+            header.style.background = 'rgba(10, 10, 10, 0.8)';
+            header.style.padding = '20px 40px';
+            header.style.top = '70px';
+        }
+        
+        lastScroll = currentScroll;
+    });
+
+    // Smooth scroll pour les ancres
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Pause animation on hover pour les commentaires
+    const commentsTrack = document.querySelector('.comments-track');
+    const commentsScroll = document.querySelector('.comments-scroll');
+
+    if (commentsTrack && commentsScroll) {
+        commentsScroll.addEventListener('mouseenter', () => {
+            commentsTrack.style.animationPlayState = 'paused';
+        });
+
+        commentsScroll.addEventListener('mouseleave', () => {
+            commentsTrack.style.animationPlayState = 'running';
+        });
+    }
+
+    // Parallax effect for background
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            requestAnimationFrame(() => {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.bg-animation');
+                if (parallax) {
+                    const speed = scrolled * 0.2;
+                    parallax.style.transform = `translateY(${speed}px)`;
+                }
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+
+    // Performance optimization
+    document.addEventListener('DOMContentLoaded', () => {
+        // Précharger les images critiques
+        const criticalImages = [
+            'https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=500&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1624300629298-e9de39c13be5?q=80&w=500&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=500&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=500&auto=format&fit=crop'
+        ];
+        
+        criticalImages.forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+    });
+</script>
+```
+
+</body>
+</html>
